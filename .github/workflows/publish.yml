@@ -1,6 +1,8 @@
 # Publishes mentra-northwind-crm-mcp to npm.
 # Requires an NPM_TOKEN repository secret (Settings > Secrets and variables > Actions).
 # Run manually from the Actions tab, or publish a GitHub release.
+# After this succeeds, run the "Publish to MCP Registry" workflow
+# (publish-mcp-registry.yml), which authenticates via GitHub OIDC.
 name: Publish to npm
 
 on:
@@ -20,6 +22,7 @@ jobs:
         with:
           node-version: 20
           registry-url: https://registry.npmjs.org
+      - run: npm test
       - run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
