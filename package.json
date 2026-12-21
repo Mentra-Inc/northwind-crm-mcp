@@ -22,10 +22,14 @@
         "b2b-saas"
     ],
     "license": "MIT",
-    "mcpName": "io.github.mentrainc/northwind-crm",
+    "mcpName": "io.github.Mentra-Inc/northwind-crm",
     "name": "mentra-northwind-crm-mcp",
     "publishConfig": {
         "access": "public"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Mentra-Inc/northwind-crm-mcp.git"
     },
     "scripts": {
         "start": "node server.mjs",
