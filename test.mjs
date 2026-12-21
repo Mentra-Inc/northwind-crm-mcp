@@ -63,7 +63,7 @@ try {
     capabilities: {},
     clientInfo: { name: "northwind-crm-test", version: "1.0.0" },
   });
-  assert.equal(init.result.serverInfo.name, "northwind-crm");
+  assert.equal(init.result.serverInfo.name, "mentra-northwind-demo");
   assert.equal(init.result.serverInfo.version, pkg.version);
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 
@@ -76,14 +76,14 @@ try {
     arguments: { query: "acme" },
   });
   assert.equal(search.result.isError, false);
-  assert.match(search.result.content[0].text, /Acme Robotics/);
+  assert.match(search.result.content[0].text, /Acme Logistics/);
 
   const blocked = await rpc(4, "tools/call", {
     name: "create_ticket",
-    arguments: { customerId: "cus_1001", subject: "Smoke test", priority: "low" },
+    arguments: { customer_id: "cus_1042", subject: "Smoke test", priority: "low" },
   });
-  assert.equal(blocked.result.isError, true, "create_ticket must require confirm=true");
-  assert.match(blocked.result.content[0].text, /confirm=true/);
+  assert.equal(blocked.result.isError, true, "create_ticket must require confirm:true");
+  assert.match(blocked.result.content[0].text, /confirm:true/);
 
   console.log("ok - metadata consistent, initialize/tools/list/search_customers work, create_ticket is confirmation-gated");
 } finally {
