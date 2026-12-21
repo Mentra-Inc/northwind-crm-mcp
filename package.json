@@ -1,0 +1,36 @@
+{
+    "author": "Mentra Inc <hello@mentrainc.ca>",
+    "bin": {
+        "mentra-northwind-crm-mcp": "server.mjs"
+    },
+    "description": "Sample CRM MCP server: scoped tools, confirmation-gated writes, audit log.",
+    "engines": {
+        "node": ">=18"
+    },
+    "files": [
+        "server.mjs",
+        "README.md",
+        "LICENSE",
+        "server.json"
+    ],
+    "homepage": "https://www.mentrainc.ca/demos/",
+    "keywords": [
+        "mcp",
+        "model-context-protocol",
+        "ai-agents",
+        "crm",
+        "b2b-saas"
+    ],
+    "license": "MIT",
+    "mcpName": "io.github.mentrainc/northwind-crm",
+    "name": "mentra-northwind-crm-mcp",
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "start": "node server.mjs",
+        "test": "node test.mjs"
+    },
+    "type": "module",
+    "version": "1.0.0"
+}
